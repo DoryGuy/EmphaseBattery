@@ -42,13 +42,13 @@ winter_super_off_peak_rate = float(input(f"Enter winter super off peak rate (def
                                winter_super_off_peak_rate_default)
 # The cost of charging the battery vs using the solar array mid day at super off peak rates.
 winter_effective_rate = winter_peak_rate - winter_super_off_peak_rate
-battery_max_output_default = 10.0 # kw
+battery_max_output_default = 9.5 # kw (5% reserve so that the battery can restart itself when the power is off.)
 battery_max_output = float(input(f"Enter total max kw that your battery can supply during peak hours (default {battery_max_output_default:.2f}kw) ").strip() or \
                        battery_max_output_default)
 # How long does it take for the battery to degrade to 70%
 # Currently Enphase batteries are warrantied to have 70 at 15 years (end of warrenty)
 battery_degrade_years_default = 15
-battery_degrade_years = float(input(f"Enter number of years that it will take the battery to degrade to 70% (default {battery_degrade_years_default:.1f}): ") or \
+battery_degrade_years = float(input(f"Enter number of years that it will take the battery to degrade to 70% (default {battery_degrade_years_default:.1f}): ").strip() or \
                           battery_degrade_years_default)
 battery_annual_degrade_amount = (battery_max_output * 0.30) / battery_degrade_years
 
@@ -74,8 +74,8 @@ depreciated_battery_system_value = float(input(f"Enter new battery system value 
 battery_system_lifetime_default = 15 # 15 year depreciation
 battery_system_lifetime = int(input(f"Enter battery warranty in years (default {battery_system_lifetime_default}) ").strip() or \
                       battery_system_lifetime_default)
-battery_system_install_cost_default = 10500.00  # dollars
-battery_system_install_cost = float(input(f"Enter your battery installation cost (default {battery_system_install_cost_default:.2f}) ") or \
+battery_system_install_cost_default = 13000.00  # dollars
+battery_system_install_cost = float(input(f"Enter your battery installation cost (default {battery_system_install_cost_default:.2f}) ").strip() or \
                          battery_system_install_cost_default)
 
 battery_annual_depreciation_amount = depreciated_battery_system_value / battery_system_lifetime
@@ -84,7 +84,7 @@ annual_electricity_rate_increase_default = 0.086 # SDG&E proposed rate increase 
 annual_electricity_rate_increase = float(input(f"Enter annual rate increase (default {annual_electricity_rate_increase_default}) ").strip() or \
                                     annual_electricity_rate_increase_default)
 
-years_between_rate_increases_default = 2
+years_between_rate_increases_default = 4
 years_between_rate_increases = int( input(f"Enter number of years between rate increases (default {years_between_rate_increases_default}): ").strip() or \
                                  years_between_rate_increases_default)
 
